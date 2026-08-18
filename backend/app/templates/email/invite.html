@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <body style="font-family: sans-serif; color: #1a1a1a;">
+    <p>Hi,</p>
+    <p>
+      {{ inviter_name }} has invited you to join <strong>{{ org_name }}</strong> on
+      CloseRoom as a <strong>{{ role_label }}</strong>.
+    </p>
+    <p>
+      <a href="{{ accept_url }}" style="display: inline-block; padding: 10px 20px; background: #111; color: #fff; text-decoration: none; border-radius: 6px;">
+        Accept invite
+      </a>
+    </p>
+    <p>This invite expires on {{ expires_at }}.</p>
+  </body>
+</html>

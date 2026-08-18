@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: closeroom
+      POSTGRES_PASSWORD: closeroom
+      POSTGRES_DB: closeroom
+    ports:
+      - "5432:5432"
+    volumes:
+      - closeroom_pgdata:/var/lib/postgresql/data
+
+volumes:
+  closeroom_pgdata:

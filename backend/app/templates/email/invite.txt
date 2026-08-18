@@ -1,0 +1,7 @@
+Hi,
+
+{{ inviter_name }} has invited you to join {{ org_name }} on CloseRoom as a {{ role_label }}.
+
+Accept your invite: {{ accept_url }}
+
+This invite expires on {{ expires_at }}.
