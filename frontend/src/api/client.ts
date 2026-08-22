@@ -42,6 +42,7 @@ export async function apiFetch<T>(path: string, opts: ApiFetchOptions = {}): Pro
       credentials: 'include',
       headers: { 'Content-Type': 'application/json', ...headers },
       body: body !== undefined ? JSON.stringify(body) : undefined,
+
     })
 
   let res = await doFetch()
@@ -67,3 +68,13 @@ export async function apiFetch<T>(path: string, opts: ApiFetchOptions = {}): Pro
 
   return (await res.json()) as T
 }
+
+export async function apiFetchGET<T>(path: string, opts: ApiFetchOptions = {}): Promise<T> {
+  return apiFetch<T>(path, { ...opts, method: 'GET' })
+}
+
+
+export async function apiFetchPOST<T>(path: string, opts: ApiFetchOptions = {}): Promise<T> {
+  return apiFetch<T>(path, { ...opts, method: 'POST' })
+}
+

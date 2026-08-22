@@ -8,7 +8,7 @@ export function MembersPage() {
 
   return (
     <DashboardShell title="Members" actions={<InviteMemberDialog />}>
-      <div className="px-4 lg:px-6">
+      <div className="px-6 lg:px-8">
         {isLoading && <p className="text-muted-foreground">Loading members…</p>}
         {isError && <p className="text-destructive">Failed to load members.</p>}
         {data && <MembersTable members={data} />}

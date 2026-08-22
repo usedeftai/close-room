@@ -4,6 +4,7 @@ import { BuildingOfficeIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { ModeToggle } from '@/components/mode-toggle'
 import { ROUTES } from '@/constants/routes'
 import { ROLE_LABELS } from '@/constants/roles'
 import { useAcceptInviteMutation, useValidateInviteQuery } from '@/queries/auth'
@@ -29,7 +30,10 @@ export function AcceptInvitePage() {
 
   if (invite.isError || !invite.data || invite.data.status !== 'pending') {
     return (
-      <div className="grid min-h-svh lg:grid-cols-2">
+      <div className="relative grid min-h-svh lg:grid-cols-2">
+        <div className="absolute top-4 right-4 md:top-8 md:right-8 z-10">
+          <ModeToggle />
+        </div>
         <div className="hidden lg:flex flex-col gap-6 bg-muted p-10">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -71,7 +75,10 @@ export function AcceptInvitePage() {
   }
 
   return (
-    <div className="grid min-h-svh lg:grid-cols-2">
+    <div className="relative grid min-h-svh lg:grid-cols-2">
+      <div className="absolute top-4 right-4 md:top-8 md:right-8 z-10">
+        <ModeToggle />
+      </div>
       {/* Brand panel */}
       <div className="hidden lg:flex flex-col gap-6 bg-muted p-10 text-foreground">
         <div className="flex items-center gap-3">

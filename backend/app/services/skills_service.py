@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 
 from app.constants.skills import BUILTIN_SKILLS
-from app.schemas.skill import SkillOut
+from app.schemas.skill import SkillCreate, SkillOut
 
 # ---------------------------------------------------------------------------
 # Remote fetch configuration
@@ -22,6 +22,22 @@ REMOTE_CACHE_TTL_SECONDS = 600  # 10 minutes
 
 # In-process TTL cache: maps query → (timestamp, list[SkillOut])
 _remote_cache: dict[str, tuple[float, list[SkillOut]]] = {}
+
+# Custom user-created skills
+_custom_skills: list[SkillOut] = []
+
+
+def add_custom_skill(payload: SkillCreate) -> SkillOut:
+    """Register a new custom skill in memory."""
+    skill = SkillOut(
+        skill_key=payload.skill_key,
+        skill_label=payload.skill_label,
+        skill_description=payload.skill_description or "",
+        prompt_injection=payload.prompt_injection or "",
+        source=payload.source or "remote",
+    )
+    _custom_skills.append(skill)
+    return skill
 
 
 def _map_hub_repo_to_skill(repo: dict[str, Any]) -> SkillOut | None:
@@ -94,17 +110,19 @@ def get_builtin_skills() -> list[SkillOut]:
 
 
 async def list_skills(search: str | None = None) -> list[SkillOut]:
-    """Return all available skills (built-in + remote), optionally filtered by search term."""
+    """Return all available skills (built-in + custom + remote), optionally filtered by search term."""
     builtin = get_builtin_skills()
     remote = await search_remote_skills(search or "finance reconciliation accounting")
 
-    combined = builtin + remote
+    combined = _custom_skills + builtin + remote
 
     if search:
         term = search.strip().lower()
         combined = [
             s for s in combined
-            if term in s.skill_label.lower() or term in s.skill_description.lower()
+            if term in s.skill_label.lower()
+            or term in s.skill_description.lower()
+            or term in s.skill_key.lower()
         ]
 
     return combined

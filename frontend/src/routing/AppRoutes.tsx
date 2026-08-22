@@ -16,27 +16,16 @@ export function AppRoutes() {
       <Route path={ROUTES.acceptInvite} element={<AcceptInvitePage />} />
       <Route
         path={ROUTES.dashboard}
-        element={
-          <ProtectedRoute>
-            <DashboardPage />
-          </ProtectedRoute>
-        }
+        element={<DashboardPage />}
       />
       <Route
         path={ROUTES.members}
-        element={
-          <ProtectedRoute>
-            <MembersPage />
-          </ProtectedRoute>
-        }
+        element={<MembersPage />}
       />
       <Route
         path={ROUTES.reconciliation}
-        element={
-          <ProtectedRoute>
-            <ReconciliationPage />
-          </ProtectedRoute>
-        }
+        element={<ReconciliationPage />}
+
       />
       <Route
         path={ROUTES.reconciliationSession}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="30%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="70%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1000" height="1000" fill="url(#bg)" />
+  <rect width="1000" height="1000" fill="url(#glow1)" />
+  <rect width="1000" height="1000" fill="url(#glow2)" />
+  <rect width="1000" height="1000" fill="url(#grid)" />
+
+  <!-- Subtle abstract glass cards / chart curves -->
+  <g transform="translate(180, 260)">
+    <!-- Main Card -->
+    <rect width="640" height="480" rx="24" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+    
+    <!-- Top bar -->
+    <rect x="32" y="32" width="160" height="16" rx="8" fill="rgba(255, 255, 255, 0.15)" />
+    <rect x="32" y="60" width="260" height="10" rx="5" fill="rgba(255, 255, 255, 0.08)" />
+
+    <!-- Metric tiles -->
+    <rect x="32" y="100" width="170" height="90" rx="16" fill="rgba(255, 255, 255, 0.04)" stroke="rgba(255, 255, 255, 0.06)" />
+    <rect x="48" y="120" width="70" height="10" rx="5" fill="rgba(255, 255, 255, 0.1)" />
+    <rect x="48" y="142" width="100" height="24" rx="6" fill="#818cf8" fill-opacity="0.8" />
+
+    <rect x="220" y="100" width="170" height="90" rx="16" fill="rgba(255, 255, 255, 0.04)" stroke="rgba(255, 255, 255, 0.06)" />
+    <rect x="236" y="120" width="70" height="10" rx="5" fill="rgba(255, 255, 255, 0.1)" />
+    <rect x="236" y="142" width="110" height="24" rx="6" fill="#a78bfa" fill-opacity="0.8" />
+
+    <rect x="408" y="100" width="200" height="90" rx="16" fill="rgba(255, 255, 255, 0.04)" stroke="rgba(255, 255, 255, 0.06)" />
+    <rect x="424" y="120" width="90" height="10" rx="5" fill="rgba(255, 255, 255, 0.1)" />
+    <rect x="424" y="142" width="120" height="24" rx="6" fill="#38bdf8" fill-opacity="0.8" />
+
+    <!-- Chart graph line -->
+    <path d="M 40 380 C 140 340, 200 390, 300 300 C 400 210, 480 280, 600 200" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round" />
+    <path d="M 40 380 C 140 340, 200 390, 300 300 C 400 210, 480 280, 600 200 L 600 420 L 40 420 Z" fill="url(#glow1)" opacity="0.5" />
+
+    <circle cx="600" cy="200" r="6" fill="#818cf8" stroke="#fff" stroke-width="2" />
+    <circle cx="300" cy="300" r="5" fill="#6366f1" />
+  </g>
+</svg>
