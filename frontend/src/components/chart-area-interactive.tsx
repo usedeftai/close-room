@@ -1,20 +1,34 @@
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
-import type { DashboardStats } from '@/api/accounts/types'
-import { RECON_STATUS_LABELS, RECON_STATUS_ORDER } from '@/constants/reconStatus'
+"use client"
+
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart"
+import { RECON_STATUS_LABELS, RECON_STATUS_ORDER } from "@/constants/reconStatus"
+import type { DashboardStats } from "@/api/accounts/types"
 
 const chartConfig = {
   count: {
-    label: 'Accounts',
-    color: 'var(--primary)',
+    label: "Accounts",
+    color: "var(--primary)",
   },
 } satisfies ChartConfig
 
-export function ChartAreaInteractive({ stats }: { stats: DashboardStats }) {
+export function ChartAreaInteractive({ stats }: { stats?: DashboardStats }) {
+  const safeStats = stats ?? ({} as DashboardStats)
   const chartData = RECON_STATUS_ORDER.map((status) => ({
     status: RECON_STATUS_LABELS[status],
-    count: stats[status] ?? 0,
+    count: safeStats[status] ?? 0,
   }))
 
   return (

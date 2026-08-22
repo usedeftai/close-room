@@ -42,3 +42,11 @@ export interface Skill {
   promptInjection: string
   source: 'built_in' | 'remote'
 }
+
+export interface SkillCreate {
+  skillKey: string
+  skillLabel: string
+  skillDescription?: string
+  promptInjection?: string
+  source?: 'built_in' | 'remote'
+}

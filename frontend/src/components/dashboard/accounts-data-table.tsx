@@ -8,6 +8,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { AccountDetailDrawer } from './account-detail-drawer'
 import type { DashboardAccountRow } from '@/api/accounts/types'
 import {
   RECON_STATUS_BADGE_VARIANT,
@@ -31,6 +32,7 @@ export function AccountsDataTable({ accounts }: { accounts: DashboardAccountRow[
   const [statusFilter, setStatusFilter] = useState<ReconStatus | typeof ALL_STATUSES>(ALL_STATUSES)
   const [sortKey, setSortKey] = useState<SortKey>('updatedAt')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
+  const [selectedAccount, setSelectedAccount] = useState<DashboardAccountRow | null>(null)
 
   const rows = useMemo(() => {
     const filtered =
@@ -56,11 +58,11 @@ export function AccountsDataTable({ accounts }: { accounts: DashboardAccountRow[
   }
 
   return (
-    <div className="flex flex-col gap-4 px-4 lg:px-6">
+    <div className="flex flex-col gap-5 px-6 lg:px-8">
       {/* Toolbar */}
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium">Accounts</p>
+          <p className="text-base font-semibold tracking-tight">Accounts</p>
           <p className="text-xs text-muted-foreground">
             {rows.length} account{rows.length !== 1 ? 's' : ''}
             {statusFilter !== ALL_STATUSES ? ` · filtered by ${RECON_STATUS_LABELS[statusFilter]}` : ''}
@@ -70,13 +72,13 @@ export function AccountsDataTable({ accounts }: { accounts: DashboardAccountRow[
           value={statusFilter}
           onValueChange={(value) => setStatusFilter(value as ReconStatus | typeof ALL_STATUSES)}
         >
-          <SelectTrigger className="w-48" size="sm">
+          <SelectTrigger className="w-52 h-11 rounded-xl px-4">
             <SelectValue placeholder="Filter by status" />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL_STATUSES}>All statuses</SelectItem>
+          <SelectContent className="rounded-2xl p-1">
+            <SelectItem value={ALL_STATUSES} className="rounded-xl">All statuses</SelectItem>
             {RECON_STATUS_ORDER.map((status) => (
-              <SelectItem key={status} value={status}>
+              <SelectItem key={status} value={status} className="rounded-xl">
                 {RECON_STATUS_LABELS[status]}
               </SelectItem>
             ))}
@@ -84,7 +86,7 @@ export function AccountsDataTable({ accounts }: { accounts: DashboardAccountRow[
         </Select>
       </div>
 
-      <div className="overflow-hidden rounded-lg border">
+      <div className="overflow-hidden rounded-3xl border bg-card shadow-xs">
         <Table>
           <TableHeader className="bg-muted/50">
             <TableRow>
@@ -124,7 +126,11 @@ export function AccountsDataTable({ accounts }: { accounts: DashboardAccountRow[
               </TableRow>
             ) : (
               rows.map((account) => (
-                <TableRow key={account.id}>
+                <TableRow
+                  key={account.id}
+                  className="cursor-pointer hover:bg-muted/40 transition-colors"
+                  onClick={() => setSelectedAccount(account)}
+                >
                   <TableCell className="font-medium">{account.name}</TableCell>
                   <TableCell className="text-muted-foreground">{account.accountType}</TableCell>
                   <TableCell>{account.owner ?? '—'}</TableCell>
@@ -142,6 +148,14 @@ export function AccountsDataTable({ accounts }: { accounts: DashboardAccountRow[
           </TableBody>
         </Table>
       </div>
+
+      <AccountDetailDrawer
+        account={selectedAccount}
+        open={selectedAccount !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedAccount(null)
+        }}
+      />
     </div>
   )
 }

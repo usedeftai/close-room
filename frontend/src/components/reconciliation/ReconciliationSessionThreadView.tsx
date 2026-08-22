@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { StopIcon, PaperPlaneRightIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -27,18 +27,11 @@ export function ReconciliationSessionThreadView({
   const stream = useSSEStream()
   const [draft, setDraft] = useState('')
   const [optimisticMessages, setOptimisticMessages] = useState<ChatMessage[]>([])
-  const bottomRef = useRef<HTMLDivElement>(null)
-
   const isStreaming = stream.status === 'connecting' || stream.status === 'streaming'
   const streamingText = stream.chunks.join('')
 
   // All messages to display: persisted history + optimistic additions
   const allMessages = [...chatHistory, ...optimisticMessages]
-
-  // Auto-scroll to bottom as new content arrives
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [allMessages.length, streamingText])
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -84,13 +77,12 @@ export function ReconciliationSessionThreadView({
         </div>
       )}
 
-      {/* Chat thread */}
-      <div className="flex flex-1 flex-col overflow-y-auto p-4">
+      {/* Chat thread with message scroller */}
+      <div className="flex flex-1 flex-col overflow-hidden p-4">
         <ChatMessageList
           messages={allMessages}
           streamingText={isStreaming ? streamingText : ''}
         />
-        <div ref={bottomRef} />
       </div>
 
       {/* Input bar */}

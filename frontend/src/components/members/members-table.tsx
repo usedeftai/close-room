@@ -8,14 +8,14 @@ export function MembersTable({ members }: { members: Member[] }) {
   const pendingCount = members.filter((m) => m.isPending).length
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       {/* Toolbar */}
       <div className="flex items-center gap-4">
-        <p className="text-sm font-medium">{members.length} member{members.length !== 1 ? 's' : ''}</p>
+        <p className="text-base font-semibold tracking-tight">{members.length} member{members.length !== 1 ? 's' : ''}</p>
         <span className="text-xs text-muted-foreground">{activeCount} active · {pendingCount} pending</span>
       </div>
 
-      <div className="overflow-hidden rounded-lg border">
+      <div className="overflow-hidden rounded-3xl border bg-card shadow-xs">
         <Table>
           <TableHeader className="bg-muted/50">
             <TableRow>
