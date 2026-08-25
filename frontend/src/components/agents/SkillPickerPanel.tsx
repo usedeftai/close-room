@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MagnifyingGlassIcon, PlusIcon } from '@phosphor-icons/react'
+import { Search, Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -41,7 +41,7 @@ export function SkillPickerPanel({ selectedKeys, onToggle }: SkillPickerPanelPro
       {/* Search and New Skill Button */}
       <div className="flex items-center gap-2 shrink-0">
         <div className="relative flex-1">
-          <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             className="pl-9 h-10 rounded-xl"
             placeholder="Search skills…"
@@ -57,7 +57,7 @@ export function SkillPickerPanel({ selectedKeys, onToggle }: SkillPickerPanelPro
               className="h-10 w-10 shrink-0 rounded-xl cursor-pointer"
               title="Create Custom Rule & Skill"
             >
-              <PlusIcon className="size-4" />
+              <Plus className="size-4" />
               <span className="sr-only">Create Custom Rule & Skill</span>
             </Button>
           }

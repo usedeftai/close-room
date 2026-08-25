@@ -1,6 +1,5 @@
 import { Navigate } from "react-router"
-import { BuildingOfficeIcon } from "@phosphor-icons/react"
-import { SparklesIcon, ShieldCheckIcon, CheckCircle2Icon } from "lucide-react"
+import { Building2, Sparkles, ShieldCheck, CheckCircle2 } from "lucide-react"
 
 import { LoginForm } from "@/components/login-form"
 import { ModeToggle } from "@/components/mode-toggle"
@@ -23,7 +22,7 @@ export function LoginPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-xs">
-              <BuildingOfficeIcon className="size-5" weight="duotone" />
+              <Building2 className="size-5" />
             </div>
             <div className="flex items-center gap-2">
               <span className="font-bold text-lg tracking-tight text-foreground">Close Room</span>
@@ -64,11 +63,11 @@ export function LoginPage() {
         {/* Top Badges */}
         <div className="relative z-10 flex items-center gap-2">
           <Badge variant="secondary" className="gap-1.5 px-3 py-1 text-xs shadow-2xs backdrop-blur-md bg-card/80">
-            <SparklesIcon className="size-3.5 text-primary" />
+            <Sparkles className="size-3.5 text-primary" />
             Autonomous Variance Detection
           </Badge>
           <Badge variant="outline" className="gap-1.5 px-3 py-1 text-xs backdrop-blur-md bg-card/60">
-            <ShieldCheckIcon className="size-3.5 text-primary" />
+            <ShieldCheck className="size-3.5 text-primary" />
             SOC 2 Type II Certified
           </Badge>
         </div>
@@ -76,7 +75,7 @@ export function LoginPage() {
         {/* Bottom Feature Testimonial / B2B Value Proposition */}
         <div className="relative z-10 flex flex-col gap-4 rounded-3xl border border-border/80 bg-card/85 p-6 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2 text-primary font-medium text-xs uppercase tracking-wider">
-            <CheckCircle2Icon className="size-4" />
+            <CheckCircle2 className="size-4" />
             Continuous Close Intelligence
           </div>
           <p className="text-base text-foreground font-semibold leading-snug">

@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router'
-import { BuildingOfficeIcon } from '@phosphor-icons/react'
-import { XIcon } from 'lucide-react'
+import { Building2, X } from 'lucide-react'
 import {
   Sheet,
   SheetClose,
@@ -42,7 +41,7 @@ export function AccountDetailDrawer({
         <SheetHeader className="border-b border-border/60 pb-4 px-6 pt-6 text-left flex flex-row items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-2xs">
-              <BuildingOfficeIcon className="size-5" />
+              <Building2 className="size-5" />
             </div>
             <div>
               <SheetTitle className="text-lg font-bold tracking-tight">
@@ -62,7 +61,7 @@ export function AccountDetailDrawer({
               />
             }
           >
-            <XIcon className="size-4" />
+            <X className="size-4" />
             <span className="sr-only">Close</span>
           </SheetClose>
         </SheetHeader>

@@ -37,11 +37,7 @@ export function AppRoutes() {
       />
       <Route
         path={ROUTES.agents}
-        element={
-          <ProtectedRoute>
-            <AgentsPage />
-          </ProtectedRoute>
-        }
+        element={<AgentsPage />}
       />
       <Route path="*" element={<Navigate to={ROUTES.dashboard} replace />} />
     </Routes>

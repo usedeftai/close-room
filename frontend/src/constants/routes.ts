@@ -45,6 +45,7 @@ export const API_ROUTES = {
   skills: {
     list: '/skills',
     create: '/skills',
+    generate: '/skills/generate',
   },
   reconSessions: {
     list: '/recon-sessions',

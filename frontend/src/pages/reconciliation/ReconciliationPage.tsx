@@ -14,12 +14,12 @@ export function ReconciliationPage() {
   return (
     <DashboardShell title="Reconciliation">
       <div className="flex flex-col gap-6 px-6 lg:px-8">
-        <div className="flex items-center gap-2.5">
+        <div className="inline-flex items-center gap-2 h-7 px-3 rounded-full border border-border/80 bg-muted/30 backdrop-blur-xs w-fit">
           <span
-            className={`h-2.5 w-2.5 rounded-full ${isConnected ? 'bg-emerald-500' : 'bg-muted-foreground'}`}
+            className={`h-2 w-2 rounded-full transition-colors ${isConnected ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse' : 'bg-muted-foreground/60'}`}
           />
-          <span className="text-xs font-medium text-muted-foreground">
-            {isConnected ? 'Live' : 'Connecting…'}
+          <span className="text-[11px] font-mono font-medium text-foreground/90 uppercase tracking-wider">
+            {isConnected ? 'Live Sync' : 'Connecting…'}
           </span>
         </div>
 

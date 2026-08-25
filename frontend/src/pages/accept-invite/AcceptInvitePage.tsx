@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
-import { BuildingOfficeIcon } from '@phosphor-icons/react'
+import { Building2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -37,7 +37,7 @@ export function AcceptInvitePage() {
         <div className="hidden lg:flex flex-col gap-6 bg-muted p-10">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <BuildingOfficeIcon className="size-5" />
+              <Building2 className="size-5" />
             </div>
             <span className="text-lg font-semibold">CloseRoom</span>
           </div>
@@ -83,7 +83,7 @@ export function AcceptInvitePage() {
       <div className="hidden lg:flex flex-col gap-6 bg-muted p-10 text-foreground">
         <div className="flex items-center gap-3">
           <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <BuildingOfficeIcon className="size-5" />
+            <Building2 className="size-5" />
           </div>
           <span className="text-lg font-semibold">CloseRoom</span>
         </div>
@@ -104,7 +104,7 @@ export function AcceptInvitePage() {
           {/* Mobile logo */}
           <div className="flex items-center gap-2 lg:hidden">
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <BuildingOfficeIcon className="size-4" />
+              <Building2 className="size-4" />
             </div>
             <span className="font-semibold">CloseRoom</span>
           </div>

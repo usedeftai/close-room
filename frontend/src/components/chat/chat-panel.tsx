@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { ChatCircleIcon, StopIcon, PaperPlaneRightIcon } from '@phosphor-icons/react'
-import { XIcon } from 'lucide-react'
+import { MessageSquare, Square, Send, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -52,7 +51,7 @@ export function ChatPanel() {
           />
         }
       >
-        <ChatCircleIcon className="size-5" />
+        <MessageSquare className="size-4" />
         <span className="sr-only">Open reconciliation assistant</span>
       </SheetTrigger>
       <SheetContent
@@ -76,7 +75,7 @@ export function ChatPanel() {
               />
             }
           >
-            <XIcon className="size-4" />
+            <X className="size-4" />
             <span className="sr-only">Close</span>
           </SheetClose>
         </SheetHeader>
@@ -99,12 +98,12 @@ export function ChatPanel() {
           />
           {isStreaming ? (
             <Button type="button" variant="outline" size="icon" onClick={stream.stop}>
-              <StopIcon />
+              <Square className="size-4" />
               <span className="sr-only">Stop</span>
             </Button>
           ) : (
             <Button type="submit" size="icon" disabled={!draft.trim()}>
-              <PaperPlaneRightIcon />
+              <Send className="size-4" />
               <span className="sr-only">Send</span>
             </Button>
           )}

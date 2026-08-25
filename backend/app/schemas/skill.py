@@ -11,6 +11,11 @@ class SkillCreate(CamelModel):
     source: Optional[Literal["built_in", "remote"]] = "remote"
 
 
+class SkillGenerateRequest(CamelModel):
+    prompt: str
+    provider: Optional[Literal["anthropic", "grok"]] = "anthropic"
+
+
 class SkillOut(CamelModel):
     skill_key: str
     skill_label: str
