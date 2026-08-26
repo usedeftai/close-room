@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { GitForkIcon } from '@phosphor-icons/react'
+import { GitFork } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -34,8 +34,8 @@ export function ForkSessionDialog({ sessionId }: ForkSessionDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline" size="sm" className="w-full" />}>
-        <GitForkIcon />
+      <DialogTrigger render={<Button variant="outline" size="sm" className="w-full gap-2" />}>
+        <GitFork className="size-4" />
         Fork Session
       </DialogTrigger>
       <DialogContent>

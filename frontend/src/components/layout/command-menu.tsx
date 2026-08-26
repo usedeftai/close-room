@@ -13,8 +13,8 @@ import {
   LaptopIcon,
   ArrowRightIcon,
   SparklesIcon,
+  ScaleIcon,
 } from 'lucide-react'
-import { ScalesIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -69,7 +69,7 @@ export function CommandMenu() {
         id: 'nav-recon',
         label: 'Reconciliation Board',
         category: 'Navigation',
-        icon: ScalesIcon as React.ComponentType<{ className?: string }>,
+        icon: ScaleIcon,
         action: () => {
           navigate(ROUTES.reconciliation)
           setOpen(false)

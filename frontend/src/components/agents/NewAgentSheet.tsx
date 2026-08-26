@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { PlusIcon } from '@phosphor-icons/react'
-import { XIcon } from 'lucide-react'
+import { Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -106,8 +105,8 @@ export function NewAgentSheet({
         ) : (
           <SheetTrigger
             render={
-              <Button size="sm">
-                <PlusIcon />
+              <Button size="sm" className="gap-1.5 cursor-pointer">
+                <Plus className="size-4" />
                 New Agent
               </Button>
             }
@@ -135,7 +134,7 @@ export function NewAgentSheet({
               />
             }
           >
-            <XIcon className="size-4" />
+            <X className="size-4" />
             <span className="sr-only">Close</span>
           </SheetClose>
         </SheetHeader>

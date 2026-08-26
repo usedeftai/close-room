@@ -50,3 +50,9 @@ export interface SkillCreate {
   promptInjection?: string
   source?: 'built_in' | 'remote'
 }
+
+export interface SkillGenerateRequest {
+  prompt: string
+  provider?: ProviderName
+}
+

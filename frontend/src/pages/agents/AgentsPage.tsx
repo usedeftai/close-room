@@ -1,12 +1,27 @@
 import { useState, useMemo } from 'react'
 import { useSearchParams } from 'react-router'
-import { TrashIcon, PlusIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { BotIcon, BookOpenIcon, SparklesIcon, CodeIcon, LayersIcon, ArrowRightIcon } from 'lucide-react'
+import {
+  Trash2,
+  Search,
+  Bot,
+  BookOpen,
+  Sparkles,
+  Code,
+  Layers,
+  ArrowRight,
+} from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
+import {
+  Empty,
+  EmptyIcon,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyAction,
+} from '@/components/ui/empty'
 import { DashboardShell } from '@/components/layout/dashboard-shell'
 import { NewAgentSheet } from '@/components/agents/NewAgentSheet'
 import { NewSkillSheet } from '@/components/agents/NewSkillSheet'
@@ -32,19 +47,19 @@ function AgentCard({ agent }: { agent: ReconciliationAgent }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border bg-card p-6 shadow-xs transition-shadow hover:shadow-sm">
+    <div className="surface-card flex flex-col gap-4 rounded-3xl p-6 transition-all duration-200 hover:-translate-y-0.5">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <BotIcon className="size-4" />
+            <div className="flex size-8.5 items-center justify-center rounded-xl bg-primary/15 text-primary border border-primary/20">
+              <Bot className="size-4" />
             </div>
-            <span className="font-semibold text-base">{agent.name}</span>
-            <Badge variant="outline" className="text-xs">
+            <span className="font-semibold text-base tracking-tight">{agent.name}</span>
+            <Badge variant="outline" className="text-xs font-mono">
               {agent.provider === 'anthropic' ? 'Claude 3.5 Sonnet' : 'xAI Grok'}
             </Badge>
           </div>
-          <p className="max-w-prose text-sm text-muted-foreground line-clamp-2 mt-1">
+          <p className="max-w-prose text-sm text-muted-foreground line-clamp-2 mt-1 leading-relaxed">
             {agent.systemPrompt}
           </p>
         </div>
@@ -56,7 +71,7 @@ function AgentCard({ agent }: { agent: ReconciliationAgent }) {
             onClick={handleDelete}
             disabled={deleteMutation.isPending}
           >
-            <TrashIcon className={confirming ? 'text-destructive' : ''} />
+            <Trash2 className={confirming ? 'size-4 text-destructive' : 'size-4'} />
             <span className="sr-only">{confirming ? 'Confirm delete' : 'Delete agent'}</span>
           </Button>
         )}
@@ -64,11 +79,11 @@ function AgentCard({ agent }: { agent: ReconciliationAgent }) {
 
       {/* Skills */}
       {agent.skills.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/60">
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border/50">
           <span className="text-xs text-muted-foreground font-medium mr-1">Skills:</span>
           {agent.skills.map((skill) => (
             <Badge key={skill.skillKey} variant="secondary" className="text-xs">
-              <SparklesIcon className="size-3 mr-1 text-primary" />
+              <Sparkles className="size-3 mr-1 text-primary" />
               {skill.skillLabel}
             </Badge>
           ))}
@@ -87,17 +102,17 @@ function AgentCard({ agent }: { agent: ReconciliationAgent }) {
 function SkillCard({ skill, onClick }: { skill: Skill; onClick: () => void }) {
   return (
     <div
-      className="flex flex-col gap-3.5 rounded-3xl border bg-card p-6 shadow-xs transition-all hover:shadow-sm hover:border-primary/40 cursor-pointer"
+      className="surface-card flex flex-col gap-3.5 rounded-3xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 cursor-pointer"
       onClick={onClick}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-muted text-foreground">
-            <CodeIcon className="size-4 text-primary" />
+          <div className="flex size-9 items-center justify-center rounded-xl bg-muted/70 border border-border/50 text-foreground">
+            <Code className="size-4 text-primary" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-base">{skill.skillLabel}</span>
+              <span className="font-semibold text-base tracking-tight">{skill.skillLabel}</span>
               <Badge
                 variant={skill.source === 'built_in' ? 'secondary' : 'outline'}
                 className="text-[11px]"
@@ -109,7 +124,7 @@ function SkillCard({ skill, onClick }: { skill: Skill; onClick: () => void }) {
           </div>
         </div>
         <Button variant="ghost" size="icon-sm" className="text-muted-foreground">
-          <ArrowRightIcon className="size-3.5" />
+          <ArrowRight className="size-3.5" />
         </Button>
       </div>
 
@@ -118,9 +133,9 @@ function SkillCard({ skill, onClick }: { skill: Skill; onClick: () => void }) {
       </p>
 
       {skill.promptInjection && (
-        <div className="mt-1 flex items-center justify-between rounded-2xl bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground/80 flex items-center gap-1.5">
-            <LayersIcon className="size-3.5 text-primary" />
+        <div className="mt-1 flex items-center justify-between rounded-2xl bg-muted/40 border border-border/40 px-3.5 py-2.5 text-xs text-muted-foreground">
+          <span className="font-medium text-foreground/90 flex items-center gap-1.5">
+            <Layers className="size-3.5 text-primary" />
             Prompt Directive Available
           </span>
           <span className="text-primary font-medium text-[11px]">View full rule →</span>
@@ -184,7 +199,7 @@ export function AgentsPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border pb-4">
             <TabsList className="grid w-full sm:w-auto grid-cols-2">
               <TabsTrigger value="library" className="gap-2">
-                <BotIcon className="size-4" />
+                <Bot className="size-4" />
                 <span>Agent Library</span>
                 {agents && (
                   <Badge variant="secondary" className="ml-1 px-1.5 py-0 text-[10px] h-4">
@@ -193,8 +208,8 @@ export function AgentsPage() {
                 )}
               </TabsTrigger>
               <TabsTrigger value="skills" className="gap-2">
-                <BookOpenIcon className="size-4" />
-                <span>Rules & Skill Library</span>
+                <BookOpen className="size-4" />
+                <span>Skills Library</span>
                 {skills && (
                   <Badge variant="secondary" className="ml-1 px-1.5 py-0 text-[10px] h-4">
                     {skills.length}
@@ -228,25 +243,15 @@ export function AgentsPage() {
             )}
 
             {agents && agents.length === 0 && (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed p-12 text-center bg-card/50">
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-3">
-                  <BotIcon className="size-6" />
-                </div>
-                <h3 className="text-base font-semibold">No reconciliation agents yet</h3>
-                <p className="mt-1 text-sm text-muted-foreground max-w-sm">
+              <Empty>
+                <EmptyIcon>
+                  <Bot className="size-6" />
+                </EmptyIcon>
+                <EmptyTitle>No reconciliation agents yet</EmptyTitle>
+                <EmptyDescription>
                   Create your first agent to automatically analyze accounts, enforce rules, and propose reconciliation resolutions.
-                </p>
-                <div className="mt-5">
-                  <NewAgentSheet
-                    trigger={
-                      <Button size="sm">
-                        <PlusIcon />
-                        Create First Agent
-                      </Button>
-                    }
-                  />
-                </div>
-              </div>
+                </EmptyDescription>
+              </Empty>
             )}
 
             {agents && agents.length > 0 && (
@@ -262,16 +267,16 @@ export function AgentsPage() {
           <TabsContent value="skills" className="flex flex-col gap-6 pt-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-semibold tracking-tight">Reconciliation Rules & Skills</h2>
+                <h2 className="text-lg font-semibold tracking-tight">Reconciliation Skills Library</h2>
                 <p className="text-sm text-muted-foreground">
                   Reusable accounting logic, variance rules, and prompt injections injected into agents.
                 </p>
               </div>
 
-              {/* Search and filter controls */}
+              {/* Search and action button */}
               <div className="flex items-center gap-2.5 w-full sm:w-auto">
                 <div className="relative w-full sm:w-64">
-                  <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                   <Input
                     className="pl-9 h-10 rounded-xl"
                     placeholder="Search rules & skills…"
@@ -317,21 +322,34 @@ export function AgentsPage() {
             )}
 
             {filteredSkills.length === 0 && !isLoadingSkills && (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed p-10 text-center bg-card/50">
-                <p className="text-sm text-muted-foreground">
-                  No skills or rules match your search "{skillSearch}".
-                </p>
-                <div className="mt-4">
-                  <NewSkillSheet
-                    trigger={
-                      <Button size="sm" className="gap-1.5 cursor-pointer">
-                        <PlusIcon className="size-4" />
-                        Create Rule & Skill
-                      </Button>
-                    }
-                  />
-                </div>
-              </div>
+              <Empty>
+                <EmptyIcon>
+                  {skillSearch ? <Search className="size-6" /> : <BookOpen className="size-6" />}
+                </EmptyIcon>
+                <EmptyTitle>
+                  {skillSearch ? 'No matching rules or skills' : 'No reconciliation skills or rules yet'}
+                </EmptyTitle>
+                <EmptyDescription>
+                  {skillSearch
+                    ? `No skills or rules match your search "${skillSearch}".`
+                    : 'Define reusable accounting rules, variance thresholds, and prompt directives to inject into reconciliation agents.'}
+                </EmptyDescription>
+                {skillSearch && (
+                  <EmptyAction>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="rounded-full"
+                      onClick={() => {
+                        setSkillSearch('')
+                        setSkillFilter('all')
+                      }}
+                    >
+                      Reset Filters
+                    </Button>
+                  </EmptyAction>
+                )}
+              </Empty>
             )}
 
             {filteredSkills.length > 0 && (

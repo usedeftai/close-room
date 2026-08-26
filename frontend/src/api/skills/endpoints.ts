@@ -1,6 +1,6 @@
 import { apiFetchGET, apiFetchPOST } from '@/api/client'
 import { API_ROUTES } from '@/constants/routes'
-import type { Skill, SkillCreate } from '@/api/agents/types'
+import type { Skill, SkillCreate, SkillGenerateRequest } from '@/api/agents/types'
 
 export function listSkills(search?: string): Promise<Skill[]> {
   const url = search
@@ -11,4 +11,8 @@ export function listSkills(search?: string): Promise<Skill[]> {
 
 export function createSkill(skill: SkillCreate): Promise<Skill> {
   return apiFetchPOST<Skill>(API_ROUTES.skills.create, { body: skill })
+}
+
+export function generateSkillWithAI(payload: SkillGenerateRequest): Promise<Skill> {
+  return apiFetchPOST<Skill>(API_ROUTES.skills.generate, { body: payload })
 }

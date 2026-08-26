@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { StopIcon, PaperPlaneRightIcon } from '@phosphor-icons/react'
+import { Square, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ChatMessageList } from '@/components/chat/chat-message-list'
@@ -102,12 +102,12 @@ export function ReconciliationSessionThreadView({
         />
         {isStreaming ? (
           <Button type="button" variant="outline" size="icon" onClick={stream.stop}>
-            <StopIcon />
+            <Square className="size-4" />
             <span className="sr-only">Stop</span>
           </Button>
         ) : (
           <Button type="submit" size="icon" disabled={!draft.trim()}>
-            <PaperPlaneRightIcon />
+            <Send className="size-4" />
             <span className="sr-only">Send</span>
           </Button>
         )}
